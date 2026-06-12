@@ -1,0 +1,91 @@
+# ML Project Configuration
+
+app:
+  name: "ML Project"
+  version: "1.0.0"
+  debug: false
+  port: 5000
+  host: "0.0.0.0"
+
+model:
+  algorithm: "random_forest"  # Options: random_forest, xgboost, logistic_regression, svm
+  hyperparameters:
+    n_estimators: 100
+    max_depth: 10
+    random_state: 42
+  
+  # Grid Search configuration
+  grid_search:
+    enabled: false
+    cv_folds: 5
+    param_grid: {}
+  
+  # Cross Validation configuration
+  cross_validation:
+    enabled: true
+    folds: 5
+    shuffle: true
+
+data:
+  raw_path: "data/raw"
+  processed_path: "data/processed"
+  external_path: "data/external"
+  
+  # Data loading configuration
+  loader:
+    test_size: 0.2
+    val_size: 0.1
+    random_state: 42
+    stratify: true
+  
+  # Data preprocessing configuration
+  preprocessing:
+    handle_missing_values: true
+    missing_strategy: "mean"  # Options: mean, median, ffill, drop
+    handle_outliers: true
+    outlier_method: "iqr"  # Options: iqr, zscore
+    scale_features: true
+    scaler_type: "standard"  # Options: standard, minmax, robust
+
+feature_engineering:
+  enabled: true
+  feature_selection:
+    enabled: false
+    method: "rfe"  # Options: rfe, correlation, mutual_information
+    n_features: 20
+
+training:
+  epochs: 100
+  batch_size: 32
+  early_stopping: true
+  patience: 10
+  validation_split: 0.2
+
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1"
+    - "roc_auc"
+  
+  generate_reports: true
+  plot_confusion_matrix: true
+  plot_roc_curve: true
+
+persistence:
+  model_dir: "models/trained"
+  metrics_dir: "models/metrics"
+  save_format: "joblib"  # Options: joblib, pickle, keras
+
+logging:
+  level: "INFO"  # Options: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  log_dir: "logs"
+  log_file: "ml_project.log"
+  console_output: true
+
+api:
+  base_url: "/api/v1"
+  request_timeout: 30
+  max_content_length: 16777216  # 16MB
